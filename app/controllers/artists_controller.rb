@@ -1,7 +1,15 @@
 class ArtistsController < ApplicationController
   def index; end
 
-  def show; end
+  def show
+    @artist = Artist.find(params[:id])
+
+    if @artist.songs.any?
+      render :show
+    else
+      redirect_to edit_artist_path(@artist)
+    end
+  end
 
   def new
     @artist = Artist.new
